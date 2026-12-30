@@ -10,6 +10,8 @@ import sys
 
 AD = Path(__file__).resolve().parents[1] / "skills" / "ad" / "scripts" / "ad.py"
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows defaults to an encoding without most symbols
+
 
 def ad(*args):
     done = subprocess.run([sys.executable, str(AD), *map(str, args)], stdout=subprocess.PIPE, text=True, encoding="utf-8")

@@ -8,6 +8,8 @@ import tempfile
 
 AD = Path(__file__).resolve().parents[1] / "skills" / "ad" / "scripts" / "ad.py"
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows defaults to an encoding without most symbols
+
 
 def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *map(str, args)], check=True)
