@@ -218,8 +218,9 @@ def motion_render(project, scene_id, overlay):
     output = project / target
     if output.exists() and not (folder / ".rendered").exists():
         raise Problem(f"{output} was not made from motion/{scene_id}; move it away first")
-    before = output.stat().st_mtime_ns if output.exists() else None
-    relative = f"../../{target.as_posix()}"  # relative, so no user path goes through a .cmd launcher
+    new = output.with_name(f"{scene_id}.new{output.suffix}")  # a failed render leaves the previous one alone
+    new.unlink(missing_ok=True)
+    relative = f"../../{target.parent}/{new.name}"  # relative, so no user path goes through a .cmd launcher
     if engine == "hyperframes":
         steps = [["npx", "--yes", "hyperframes", "render", "--output", relative, *(["--format", "mov"] if overlay else [])]]
     else:
@@ -229,8 +230,9 @@ def motion_render(project, scene_id, overlay):
     for step in steps:
         if run(*step, cwd=folder, env={**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1"}, stdin=subprocess.DEVNULL).returncode:
             raise Problem(f"{' '.join(step)} failed (run ad.py doctor to check npm)")
-    if not output.exists() or output.stat().st_mtime_ns == before:
-        raise Problem(f"{engine} finished without writing {output}")
+    if not new.is_file():
+        raise Problem(f"{engine} finished without writing a video")
+    new.replace(output)
     (folder / ".rendered").touch()
     print(f"RENDERED {output}")
 

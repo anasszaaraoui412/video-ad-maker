@@ -88,7 +88,7 @@ def test_scenes(root):
         assert "__" not in text.replace("window.__timelines", "") and "1080" in text and "1920" in text
     raises("already exists", ad.motion_new, project, "01", "hyperframes")
 
-    calls, real, limit = [], ad.run, False
+    calls, real, limit, broken = [], ad.run, False, False
 
     def fake(program, *args, **options):  # stands in for codex, npm and npx
         calls.append((program, *args))
@@ -97,6 +97,8 @@ def test_scenes(root):
             real("ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=green:s=64x64", "-frames:v", "1", str(project / "frames/01.raw.png"))
         elif program == "ffmpeg":
             return real(program, *args, **options)
+        elif "render" in args and broken:
+            return SimpleNamespace(returncode=1)
         elif "render" in args:
             (options["cwd"] / next(a for a in args if a.startswith("../../"))).write_bytes(b"video")
         return SimpleNamespace(returncode=int(program == "codex" and limit), stdout="", stderr="log\nERROR: usage limit, try at 4:56 PM\nmore")
@@ -105,8 +107,12 @@ def test_scenes(root):
     try:
         ad.motion_render(project, "01", False)
         ad.motion_render(project, "01", False)  # rendering again after an edit is fine
+        broken = True
+        raises("failed", ad.motion_render, project, "01", False)
+        broken = False
+        assert [p.name for p in (project / "clips").iterdir()] == ["01.mp4"], "a failed render must keep the previous clip"
         ad.motion_render(project, "02", True)
-        assert calls[-1][-5:] == ("../../overlays/02.mov", "--codec=prores", "--prores-profile=4444", "--image-format=png", "--pixel-format=yuva444p10le")
+        assert calls[-1][-5:] == ("../../overlays/02.new.mov", "--codec=prores", "--prores-profile=4444", "--image-format=png", "--pixel-format=yuva444p10le")
         assert (project / "clips/01.mp4").is_file() and (project / "overlays/02.mov").is_file()
         (project / "motion/02/.rendered").unlink()
         (project / "clips/02.mp4").write_bytes(b"made in Flow")
