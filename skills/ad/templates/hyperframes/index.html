@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; }
+      /* For an overlay, set this background to transparent and remove #glow. */
+      #root { position: relative; width: __WIDTH__px; height: __HEIGHT__px; overflow: hidden; background: #10231b;
+              font-family: Inter, sans-serif; color: #fff; }
+      #glow { position: absolute; width: 1200px; height: 1200px; left: 50%; top: 50%; margin: -600px;
+              background: radial-gradient(circle, #3f8f6b 0%, transparent 65%); }
+      #text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; gap: 48px; text-align: center; }
+      h1 { margin: 0; font-size: 170px; line-height: 1; letter-spacing: -4px; }
+      p { margin: 0; font-size: 72px; }
+      #action { padding: 32px 64px; border-radius: 999px; background: #fff; color: #10231b; font-size: 60px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="ad" data-start="0" data-duration="__SECONDS__" data-width="__WIDTH__" data-height="__HEIGHT__">
+      <div id="glow" class="clip" data-start="0" data-duration="__SECONDS__" data-track-index="0"></div>
+      <div id="text" class="clip" data-start="0" data-duration="__SECONDS__" data-track-index="1">
+        <h1 id="name">Product</h1>
+        <p id="price">19 €</p>
+        <div id="action">Order yours</div>
+      </div>
+    </div>
+    <script>
+      const seconds = __SECONDS__;
+      const timeline = gsap.timeline({ paused: true });
+      timeline.fromTo("#glow", { scale: 0.7 }, { scale: 1.25, duration: seconds, ease: "none" }, 0);
+      timeline.fromTo("#name", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      timeline.fromTo("#price", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.6);
+      timeline.fromTo("#action", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.ad = timeline;
+    </script>
+  </body>
+</html>
