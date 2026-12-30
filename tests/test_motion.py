@@ -38,11 +38,11 @@ for name in ("03", "04"):  # moving footage under the two overlays
 for name, engine in (("01", "hyperframes"), ("02", "remotion"), ("03", "hyperframes"), ("04", "remotion")):
     ad("motion", project, name, "--new", "--engine", engine)
 replace(project / "motion/03/index.html", ("background: #10231b;\n", "background: transparent;\n"),
-        ('<div id="glow" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>', ""),
-        ('      timeline.fromTo("#glow", { scale: 0.7 }, { scale: 1.25, duration: seconds, ease: "none" }, 0);\n', ""))
+        ('<div id="disc" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>', ""),
+        ('      timeline.fromTo("#disc", { scale: 0.7 }, { scale: 1.25, duration: seconds, ease: "none" }, 0);\n', ""))
 replace(project / "motion/04/src/index.jsx", ('backgroundColor: "#10231b", ', ""),
-        ('      <AbsoluteFill className="glow" style={{ background: "radial-gradient(circle, #3f8f6b 0%, transparent 65%)" }} />\n', ""),
-        ('        .fromTo(".glow", { scale: 0.7 }, { scale: 1.25, duration: SECONDS, ease: "none" }, 0)\n', ""))
+        ('      <div className="disc" style={{ position: "absolute", width: 900, height: 900, left: "50%", top: "50%", margin: -450, borderRadius: "50%", background: "#1b3d2f" }} />\n', ""),
+        ('        .fromTo(".disc", { scale: 0.7 }, { scale: 1.25, duration: SECONDS, ease: "none" }, 0)\n', ""))
 for name, *overlay in (("01",), ("02",), ("03", "--overlay"), ("04", "--overlay")):
     ad("motion", project, name, *overlay)
 for name in ("03", "04"):

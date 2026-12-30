@@ -13,7 +13,7 @@ Tell the user about the Remotion license before the first Remotion scene.
 ## Steps
 
 1. `ad.py motion <ad-name> 03 --new` copies a working GSAP scene to `motion/03/`, sized and timed from `plan.json`. Add `--engine remotion` for Remotion.
-2. Edit `motion/03/index.html` (HyperFrames) or `motion/03/src/index.jsx` (Remotion): the words, colours, fonts and movement. Put images and logos in that folder.
+2. Edit `motion/03/index.html` (HyperFrames) or `motion/03/src/index.jsx` (Remotion): the words, colours, fonts and movement. The starting look is a placeholder: use the brand's own colours and font so that no two ads look the same. Put images and logos in that folder.
 3. `ad.py motion <ad-name> 03` renders `clips/03.mp4`, which the editor uses like any other clip. Run it again after each change.
 
 Set `"caption": ""` for a scene whose own graphics already show the words.
