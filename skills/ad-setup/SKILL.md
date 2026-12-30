@@ -5,7 +5,7 @@ description: Check what the ad maker can use on this computer (ffmpeg, ChatGPT p
 
 # Set up the ad maker
 
-Run `python <skill>/../ad/scripts/ad.py doctor`, where `<skill>` is this file's folder.
+Run `python <skill>/../ad/scripts/ad.py doctor`, where `<skill>` is this file's folder. If `python` is not found, use `python3`.
 
 Tell the user in plain words what works and what each missing part would add. Then fix one thing at a time, most useful first, and only what they want:
 

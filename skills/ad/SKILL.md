@@ -10,19 +10,24 @@ Four steps: **1 Script, 2 Pictures, 3 Clips, 4 Video.** You do all the work exce
 ## Keep it simple for the user
 
 - **With a description** (`/ad 15 seconds, French, green steel bottle, 19 €, for students`): start a new ad. Choose sensible defaults for what is missing (9:16, 15 seconds, the user's language) and say what you chose. Ask one short question only when you don't know what the product is or does.
-- **With nothing** (`/ad`): find the ad folder here, see which files exist and carry on from there. With several, ask which. With none, ask what they want to advertise.
+- **With nothing** (`/ad`): find the folder here that contains a `plan.json` and carry on, without asking, at the first step that isn't finished:
+  - a filmed scene has no picture in `frames/`: step 2
+  - a scene has no video in `clips/`: step 3
+  - every scene has its clip: step 4, run `ad.py edit` now
+
+  With several ads, ask which. With none, ask what they want to advertise.
 - Start every reply with where the ad stands, such as `Step 2 of 4: Pictures`, and end it with the one thing the user should do now, such as "Reply **ok**, or tell me what to change."
 - Plain words, no file formats, commands or jargon unless they ask.
 
 ## Tools
 
-All commands are `python <skill>/scripts/ad.py COMMAND`, where `<skill>` is this file's folder. Before the first ad, run `ad.py doctor` yourself: it lists what works on this computer. Only mention what this ad needs. Only ffmpeg is required.
+All commands are `python <skill>/scripts/ad.py COMMAND`, where `<skill>` is this file's folder. If `python` is not found, use `python3`. Before the first ad, run `ad.py doctor` yourself: it lists what works on this computer. Only mention what this ad needs. Only ffmpeg is required.
 
 Never drive Gemini, Flow or Antigravity for the user through a browser, script or saved login. Antigravity's terms forbid using its login elsewhere, and a flagged Google account would cost the user far more than the time saved.
 
 ## Project folder
 
-Create one folder per ad in the current workspace.
+Create one folder per ad in the current workspace. Keep temporary files in it too: agents need extra permission for other places.
 
 ```text
 <ad-name>/

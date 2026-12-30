@@ -51,6 +51,8 @@ cd video-ad-maker
 python skills/ad/scripts/ad.py install
 ```
 
+If your Mac or Linux computer doesn't know `python`, type `python3` instead.
+
 Restart your agent and type `/ad-setup`. To update later, run `git pull` and the install command again.
 
 ## Connect your accounts
